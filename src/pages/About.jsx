@@ -1,24 +1,14 @@
 import { FaHome, FaHandshake, FaChartLine, FaHeart } from 'react-icons/fa';
 import { motion } from 'framer-motion';
-import TeamMemberCard from '../components/TeamMemberCard'; 
 import TeamSection from '../components/TeamSection';
 import Testimonials from '../components/Testimonials';
 
-const About= () => {
+const About = () => {
   const stats = [
     { value: '15+', label: 'Years Experience' },
     { value: '500+', label: 'Homes Sold' },
     { value: '98%', label: 'Client Satisfaction' },
     { value: '$1.2B', label: 'Total Volume' }
-  ];
-
-  const testimonials = [
-    {
-      quote: "Heritage Home Properties found us a home in just 3 weeks after we'd been searching for months!",
-      author: "The Johnson Family",
-      role: "Homebuyers in The Bronx"
-    },
-    // Add 2-3 more testimonials
   ];
 
   return (
@@ -50,7 +40,7 @@ const About= () => {
           >
             <h2 className="text-3xl font-bold text-gray-900 mb-6">Building Legacies, One Home at a Time</h2>
             <p className="text-gray-600 mb-4">
-              Founded in 2008 by [Founder's Name], Heritage Home Properties began with a simple mission: 
+              Founded in 2008 by Michael Rodriguez, Heritage Home Properties began with a simple mission: 
               to make real estate transactions transparent, personalized, and rewarding for our clients.
             </p>
             <p className="text-gray-600">
@@ -58,8 +48,12 @@ const About= () => {
               and commitment to exceptional service.
             </p>
           </motion.div>
-          <div className="bg-gray-100 rounded-xl overflow-hidden h-80">
-            {/* Replace with your founder/team photo */}
+          <div className="flex justify-center items-center h-80 bg-gray-100 rounded-xl overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=600&q=80" 
+              alt="Michael Rodriguez, Founder & CEO"
+              className="h-full w-auto object-contain"
+            />
           </div>
         </div>
       </section>
@@ -113,7 +107,6 @@ const About= () => {
       {/* Testimonials */}
       <Testimonials bg={'bg-white'} headerColor={'text-black'} subcolor='text-primary'/>
      
-
       {/* CTA */}
       <section className="bg-primary text-white py-20 text-center">
         <div className="max-w-2xl mx-auto px-4">

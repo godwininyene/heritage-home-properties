@@ -160,9 +160,9 @@ const TeamSection = ({bg='bg-white'}) => {
                 <motion.button
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.98 }}
-                  className="mt-6 w-full bg-primary hover:bg-primary-dark text-white py-2 px-4 rounded-md transition-colors"
+                  className="cursor-pointer mt-6 w-full bg-primary hover:bg-primary-dark text-white py-2 px-4 rounded-md transition-colors"
                 >
-                  Contact {agent.name.split(' ')[0]}
+                 <motion.a href='#'> Contact {agent.name.split(' ')[0]}</motion.a>
                 </motion.button>
               </div>
             </motion.div>

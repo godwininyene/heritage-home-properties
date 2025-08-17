@@ -1,5 +1,6 @@
 import { FiHome, FiDollarSign, FiMapPin, FiCalendar } from 'react-icons/fi';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const RecentTransactions = () => {
   const [hoveredCard, setHoveredCard] = useState(null);
@@ -12,7 +13,7 @@ const RecentTransactions = () => {
       price: "$2,450,000",
       type: "Luxury Villa",
       bedrooms: 5,
-      date: "Closed May 2023",
+      date: "Closed May 2025",
       image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     },
     {
@@ -22,7 +23,7 @@ const RecentTransactions = () => {
       price: "$1,275,000",
       type: "Penthouse",
       bedrooms: 2,
-      date: "Closed June 2023",
+      date: "Closed June 2025",
       image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     },
     {
@@ -32,7 +33,7 @@ const RecentTransactions = () => {
       price: "$875,000",
       type: "Family Home",
       bedrooms: 4,
-      date: "Closed July 2023",
+      date: "Closed July 2025",
       image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     }
   ];
@@ -117,12 +118,12 @@ const RecentTransactions = () => {
           data-aos="zoom-in"
           data-aos-delay="300"
         >
-          <button className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary hover:bg-primary-dark transition-colors duration-300">
+          <Link className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary hover:bg-primary-dark transition-colors duration-300">
             View All Transactions
             <svg className="ml-3 -mr-1 h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
             </svg>
-          </button>
+          </Link>
         </div>
       </div>
     </section>

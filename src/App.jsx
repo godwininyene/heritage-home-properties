@@ -7,6 +7,8 @@ import Home from "./pages/Home"
 import Properties from "./pages/Properties"
 import PropertyDetails from "./pages/PropertyDetail"
 import About from "./pages/About"
+import Contact from "./pages/Contact"
+import NotFound from "./pages/NotFound"
 
 
 function App() {
@@ -18,7 +20,10 @@ function App() {
         <Route path='properties' element={<Properties />} />
         <Route path='properties/:id' element={<PropertyDetails />} />
         <Route path='about' element={<About />} />
+        <Route path='contact' element={<Contact />} />
+
       </Route>
+      <Route path="*" element={<NotFound />} />
     
     </>
   ))

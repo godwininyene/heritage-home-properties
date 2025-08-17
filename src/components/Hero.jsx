@@ -1,17 +1,45 @@
 import { useState } from 'react';
-import { FiSearch, FiHome, FiMapPin, FiDollarSign,FiHeart, FiAward } from 'react-icons/fi';
-
+import { FiHome, FiAward, FiHeart,FiChevronLeft,FiChevronRight,FiMapPin } from 'react-icons/fi';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 const Hero = () => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [propertyType, setPropertyType] = useState('Any');
-  const [location, setLocation] = useState('');
-  const [priceRange, setPriceRange] = useState('Any');
+  const featuredProperties = [
+    {
+      id: 1,
+      title: "Luxury Waterfront Villa",
+      price: "$1,250,000",
+      location: "Malibu, CA",
+      image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      id: 2,
+      title: "Modern Downtown Condo",
+      price: "$675,000",
+      location: "New York, NY",
+      image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      id: 3,
+      title: "Suburban Family Home",
+      price: "$425,000",
+      location: "Austin, TX",
+      image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    }
+  ];
 
-  const handleSearch = (e) => {
-    e.preventDefault();
-    // Handle search logic here
-    console.log({ searchTerm, propertyType, location, priceRange });
+  const [currentProperty, setCurrentProperty] = useState(0);
+
+  const nextProperty = () => {
+    setCurrentProperty((prev) => 
+      prev === featuredProperties.length - 1 ? 0 : prev + 1
+    );
+  };
+
+  const prevProperty = () => {
+    setCurrentProperty((prev) => 
+      prev === 0 ? featuredProperties.length - 1 : prev - 1
+    );
   };
 
   return (
@@ -20,114 +48,129 @@ const Hero = () => {
       <div className="absolute inset-0">
         <img
           className="w-full h-full object-cover opacity-50"
-          src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2073&q=80"
-          alt="Beautiful home"
+          src={featuredProperties[currentProperty].image}
+          alt={featuredProperties[currentProperty].title}
         />
-        <div className="absolute inset-0 bg-gray-900 opacity-60"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/70 to-transparent"></div>
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
-        <div className="text-center">
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-            Find Your Dream Home With Us
-          </h1>
-          <p className="mt-6 max-w-lg mx-auto text-xl text-gray-300">
-            Heritage Home Properties connects you with the finest homes in your desired location. 
+      <div className="relative max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="text-center mb-16">
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl mb-6"
+          >
+           Find Your Dream Home With Us
+          </motion.h1>
+          <motion.p 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="mt-6 max-w-lg mx-auto text-xl text-gray-300"
+          >
+            Heritage Home Properties connects you with the finest homes in your desired location.
             Trusted by thousands of happy homeowners.
-          </p>
+          </motion.p>
         </div>
 
-        {/* Search form */}
-        <div className="mt-12 bg-white rounded-lg shadow-xl p-6 max-w-4xl mx-auto">
-          <form onSubmit={handleSearch} className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <FiSearch className="h-5 w-5 text-gray-400" />
-                </div>
-                <input
-                  type="text"
-                  placeholder="Search properties..."
-                  className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 sm:text-sm"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
-              </div>
-
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <FiHome className="h-5 w-5 text-gray-400" />
-                </div>
-                <select
-                  className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-md leading-5 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 sm:text-sm"
-                  value={propertyType}
-                  onChange={(e) => setPropertyType(e.target.value)}
-                >
-                  <option>Any</option>
-                  <option>House</option>
-                  <option>Apartment</option>
-                  <option>Condo</option>
-                  <option>Land</option>
-                </select>
-              </div>
-
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <FiMapPin className="h-5 w-5 text-gray-400" />
-                </div>
-                <input
-                  type="text"
-                  placeholder="Location"
-                  className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 sm:text-sm"
-                  value={location}
-                  onChange={(e) => setLocation(e.target.value)}
-                />
-              </div>
-
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <FiDollarSign className="h-5 w-5 text-gray-400" />
-                </div>
-                <select
-                  className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-md leading-5 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 sm:text-sm"
-                  value={priceRange}
-                  onChange={(e) => setPriceRange(e.target.value)}
-                >
-                  <option>Any</option>
-                  <option>$100,000 - $200,000</option>
-                  <option>$200,000 - $300,000</option>
-                  <option>$300,000 - $500,000</option>
-                  <option>$500,000+</option>
-                </select>
+        {/* Property Showcase */}
+        <motion.div 
+          key={currentProperty}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-3xl mx-auto bg-white/10 backdrop-blur-md rounded-xl overflow-hidden shadow-2xl"
+        >
+          <div className="relative h-96">
+            <img
+              className="w-full h-full object-cover"
+              src={featuredProperties[currentProperty].image}
+              alt={featuredProperties[currentProperty].title}
+            />
+            
+            {/* Navigation Arrows */}
+            <button 
+              onClick={prevProperty}
+              className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-3 rounded-full shadow-lg"
+              aria-label="Previous property"
+            >
+              <FiChevronLeft className="w-5 h-5" />
+            </button>
+            <button 
+              onClick={nextProperty}
+              className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-3 rounded-full shadow-lg"
+              aria-label="Next property"
+            >
+              <FiChevronRight className="w-5 h-5" />
+            </button>
+            
+            {/* Property Info Overlay */}
+            <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 via-black/50 to-transparent">
+              <h2 className="text-2xl font-bold text-white">
+                {featuredProperties[currentProperty].title}
+              </h2>
+              <div className="flex justify-between items-center mt-2">
+                <p className="text-primary-light flex items-center">
+                  <FiMapPin className="mr-1" />
+                  {featuredProperties[currentProperty].location}
+                </p>
+                <p className="text-xl font-semibold text-white">
+                  {featuredProperties[currentProperty].price}
+                </p>
               </div>
             </div>
+          </div>
+        </motion.div>
 
-            <div className="flex justify-center">
-              <button
-                type="submit"
-                className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-red-700 hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
-              >
-                Search Properties
-              </button>
-            </div>
-          </form>
+        {/* Trust Indicators */}
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[
+            {
+              icon: <FiHome className="w-8 h-8 text-primary mx-auto" />,
+              title: "Local Expertise",
+              description: "Deep knowledge of neighborhood markets"
+            },
+            {
+              icon: <FiAward className="w-8 h-8 text-primary mx-auto" />,
+              title: "Award-Winning",
+              description: "Recognized for exceptional service"
+            },
+            {
+              icon: <FiHeart className="w-8 h-8 text-primary mx-auto" />,
+              title: "Client-First",
+              description: "Your needs guide every decision"
+            }
+          ].map((item, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
+              viewport={{ once: true }}
+              className="bg-white/5 backdrop-blur-sm p-6 rounded-xl border border-white/10 text-center"
+            >
+              <div className="mb-4">{item.icon}</div>
+              <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
+              <p className="text-gray-300">{item.description}</p>
+            </motion.div>
+          ))}
         </div>
 
-        {/* Stats */}
-        <div className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-6 lg:gap-8">
-          <div className="bg-white bg-opacity-10 backdrop-filter backdrop-blur-lg rounded-lg p-6 text-center">
-            <p className="text-3xl font-bold text-red-700">1,200+</p>
-            <p className="mt-2 text-sm font-medium text-gray-400">Properties Listed</p>
-          </div>
-          <div className="bg-white bg-opacity-10 backdrop-filter backdrop-blur-lg rounded-lg p-6 text-center">
-            <p className="text-3xl font-bold text-red-700">98%</p>
-            <p className="mt-2 text-sm font-medium text-gray-400">Customer Satisfaction</p>
-          </div>
-          <div className="bg-white bg-opacity-10 backdrop-filter backdrop-blur-lg rounded-lg p-6 text-center">
-            <p className="text-3xl font-bold text-red-700">15+</p>
-            <p className="mt-2 text-sm font-medium text-gray-400">Years Experience</p>
-          </div>
-        </div>
+        {/* CTA */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ delay: 0.4 }}
+          className="mt-16 text-center"
+        >
+          <Link to='properties' className="inline-flex items-center px-8 py-4 border border-transparent text-lg font-medium rounded-md text-white bg-primary hover:bg-primary-dark transition-colors">
+            Browse All Properties
+            <svg className="ml-3 -mr-1 h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
+            </svg>
+          </Link>
+        </motion.div>
       </div>
     </section>
   );

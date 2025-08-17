@@ -53,7 +53,7 @@ const HomeValuationTool = () => {
               {[1, 2, 3].map((i) => (
                 <button
                   key={i}
-                  className={`flex-1 py-4 font-medium ${step >= i ? 'text-primary' : 'text-gray-400'}`}
+                  className={`flex-1 py-4 font-medium ${step >= i ? 'text-primary' : 'text-gray-400'} cursor-pointer`}
                   onClick={() => i < step && setStep(i)}
                 >
                   <div className="flex items-center justify-center">
@@ -82,12 +82,12 @@ const HomeValuationTool = () => {
                     <form onSubmit={handleSubmit}>
                       <div className="space-y-6">
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Property Address</label>
+                          <label className="block text-sm font-medium text-gray-700 mb-2">Property Address</label>
                           <div className="relative">
                             <FiMapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
                             <input
                               type="text"
-                              className="pl-10 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary"
+                              className="pl-10 block w-full rounded-lg border border-gray-300 shadow-sm py-3 px-4 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 outline-none"
                               placeholder="Enter your address"
                               required
                               value={formData.address}
@@ -98,9 +98,9 @@ const HomeValuationTool = () => {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Property Type</label>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">Property Type</label>
                             <select
-                              className="block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary"
+                              className="block w-full rounded-lg border border-gray-300 shadow-sm py-3 px-4 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 outline-none appearance-none bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiAjdjEwMTcyNCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWNoZXZyb24tZG93biI+PHBhdGggZD0ibTYgOSA2IDYgNi02Ii8+PC9zdmc+')] bg-no-repeat bg-[center_right_1rem] bg-[length:1.5rem]"
                               value={formData.propertyType}
                               onChange={(e) => setFormData({...formData, propertyType: e.target.value})}
                             >
@@ -112,36 +112,36 @@ const HomeValuationTool = () => {
                           </div>
 
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Bedrooms</label>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">Bedrooms</label>
                             <input
                               type="number"
                               min="1"
-                              className="block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary"
+                              className="block w-full rounded-lg border border-gray-300 shadow-sm py-3 px-4 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 outline-none"
                               value={formData.bedrooms}
                               onChange={(e) => setFormData({...formData, bedrooms: e.target.value})}
                             />
                           </div>
 
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Bathrooms</label>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">Bathrooms</label>
                             <input
                               type="number"
                               min="1"
                               step="0.5"
-                              className="block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary"
+                              className="block w-full rounded-lg border border-gray-300 shadow-sm py-3 px-4 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 outline-none"
                               value={formData.bathrooms}
                               onChange={(e) => setFormData({...formData, bathrooms: e.target.value})}
                             />
                           </div>
 
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Square Feet</label>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">Square Feet</label>
                             <div className="relative">
                               <FiLayers className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
                               <input
                                 type="number"
                                 min="500"
-                                className="pl-10 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary"
+                                className="pl-10 block w-full rounded-lg border border-gray-300 shadow-sm py-3 px-4 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 outline-none"
                                 value={formData.sqft}
                                 onChange={(e) => setFormData({...formData, sqft: e.target.value})}
                               />
@@ -155,7 +155,7 @@ const HomeValuationTool = () => {
                           whileHover={{ scale: 1.02 }}
                           whileTap={{ scale: 0.98 }}
                           type="submit"
-                          className="w-full bg-primary hover:bg-primary-dark text-white py-3 px-6 rounded-md font-medium transition-colors"
+                          className="w-full bg-primary hover:bg-primary-dark text-white py-3 px-6 rounded-lg font-medium transition-colors cursor-pointer shadow-md hover:shadow-lg"
                         >
                           Calculate Value
                         </motion.button>
@@ -241,7 +241,7 @@ const HomeValuationTool = () => {
                         <motion.button
                           whileHover={{ scale: 1.02 }}
                           whileTap={{ scale: 0.98 }}
-                          className="bg-white border border-primary text-primary py-3 px-6 rounded-md font-medium transition-colors"
+                          className="bg-white border border-primary text-primary py-3 px-6 rounded-lg font-medium transition-colors cursor-pointer shadow-sm hover:shadow-md"
                           onClick={() => setStep(1)}
                         >
                           Recalculate
@@ -249,7 +249,7 @@ const HomeValuationTool = () => {
                         <motion.button
                           whileHover={{ scale: 1.02 }}
                           whileTap={{ scale: 0.98 }}
-                          className="bg-primary hover:bg-primary-dark text-white py-3 px-6 rounded-md font-medium transition-colors"
+                          className="bg-primary hover:bg-primary-dark text-white py-3 px-6 rounded-lg font-medium transition-colors cursor-pointer shadow-md hover:shadow-lg"
                         >
                           Get Full Report (Free)
                         </motion.button>

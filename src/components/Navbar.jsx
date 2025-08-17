@@ -1,16 +1,61 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import logo from './../assets/images/logo.jpeg';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isFixed, setIsFixed] = useState(false);
+  const location = useLocation();
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
 
+  // Close mobile menu when location changes
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location]);
+
+  // Add scroll event listener for fixed navbar
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 100) {
+        setIsFixed(true);
+      } else {
+        setIsFixed(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Main navigation links
+  const mainLinks = [
+    { path: '/', name: 'Home' },
+    { path: '/properties', name: 'Properties' },
+    { path: '/about', name: 'About Us' },
+    { path: '/contact', name: 'Contact' },
+  ];
+
+  // Auth links
+  const authLinks = [
+    { path: '/login', name: 'Login', className: 'text-gray-500 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium' },
+    { path: '/register', name: 'Register', className: 'bg-red-700 hover:bg-red-800 text-white px-4 py-2 rounded-md text-sm font-medium' },
+  ];
+
+  // Helper function to determine if a link is active
+  const isActive = (path) => {
+    // Exact match for home page
+    if (path === '/') {
+      return location.pathname === path;
+    }
+    // For other paths, check if current path starts with the link path
+    return location.pathname.startsWith(path);
+  };
+
   return (
-    <nav className="bg-white shadow-lg">
+    <nav className={`bg-white shadow-lg ${isFixed ? 'fixed top-0 left-0 right-0 z-50 animate-slideDown' : 'relative'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20">
           {/* Logo and main menu */}
@@ -21,54 +66,42 @@ const Navbar = () => {
                 src={logo} 
                 alt="Heritage Home Properties" 
               />
-              <span className="ml-3 text-xl font-bold text-gray-800 hidden sm:block">
+              <span className="ml-3 text-xl font-bold text-gray-800 break-words">
                 Heritage Home Properties
               </span>
             </Link>
             
             {/* Desktop Navigation */}
             <div className="hidden md:ml-10 md:flex md:space-x-8">
-              <Link 
-                to="/" 
-                className="text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 border-red-700 text-sm font-medium"
-              >
-                Home
-              </Link>
-              <Link 
-                to="/properties" 
-                className="text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium"
-              >
-                Properties
-              </Link>
-              <Link 
-                to="/about" 
-                className="text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium"
-              >
-                About Us
-              </Link>
-              <Link 
-                to="/contact" 
-                className="text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium"
-              >
-                Contact
-              </Link>
+              {mainLinks.map((link) => (
+                <Link 
+                  key={link.path}
+                  to={link.path} 
+                  onClick={() => setIsOpen(false)}
+                  className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
+                    isActive(link.path)
+                      ? 'text-gray-900 border-red-700'
+                      : 'text-gray-500 hover:border-gray-300 hover:text-gray-700 border-transparent'
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              ))}
             </div>
           </div>
           
           {/* Right side buttons */}
           <div className="hidden md:flex items-center space-x-4">
-            <Link 
-              to="/login" 
-              className="text-gray-500 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium"
-            >
-              Login
-            </Link>
-            <Link 
-              to="/register" 
-              className="bg-red-700 hover:bg-red-800 text-white px-4 py-2 rounded-md text-sm font-medium"
-            >
-              Register
-            </Link>
+            {authLinks.map((link) => (
+              <Link 
+                key={link.path}
+                to={link.path} 
+                onClick={() => setIsOpen(false)}
+                className={link.className}
+              >
+                {link.name}
+              </Link>
+            ))}
           </div>
           
           {/* Mobile menu button */}
@@ -99,44 +132,32 @@ const Navbar = () => {
       {isOpen && (
         <div className="md:hidden" id="mobile-menu">
           <div className="pt-2 pb-3 space-y-1">
-            <Link 
-              to="/" 
-              className="bg-red-50 border-red-700 text-red-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium"
-            >
-              Home
-            </Link>
-            <Link 
-              to="/properties" 
-              className="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium"
-            >
-              Properties
-            </Link>
-            <Link 
-              to="/about" 
-              className="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium"
-            >
-              About Us
-            </Link>
-            <Link 
-              to="/contact" 
-              className="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium"
-            >
-              Contact
-            </Link>
+            {mainLinks.map((link) => (
+              <Link 
+                key={link.path}
+                to={link.path} 
+                onClick={() => setIsOpen(false)}
+                className={`block pl-3 pr-4 py-2 border-l-4 text-base font-medium ${
+                  isActive(link.path)
+                    ? 'bg-red-50 border-red-700 text-red-700'
+                    : 'border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700'
+                }`}
+              >
+                {link.name}
+              </Link>
+            ))}
             <div className="border-t border-gray-200 pt-4 pb-3">
               <div className="space-y-1">
-                <Link 
-                  to="/login" 
-                  className="block px-4 py-2 text-base font-medium text-gray-500 hover:text-gray-800 hover:bg-gray-100"
-                >
-                  Login
-                </Link>
-                <Link 
-                  to="/register" 
-                  className="block px-4 py-2 text-base font-medium text-gray-500 hover:text-gray-800 hover:bg-gray-100"
-                >
-                  Register
-                </Link>
+                {authLinks.map((link) => (
+                  <Link 
+                    key={link.path}
+                    to={link.path} 
+                    onClick={() => setIsOpen(false)}
+                    className="block px-4 py-2 text-base font-medium text-gray-500 hover:text-gray-800 hover:bg-gray-100"
+                  >
+                    {link.name}
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

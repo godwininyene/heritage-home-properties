@@ -3,7 +3,7 @@ import { FiSearch, FiMapPin, FiSquare, FiFilter, FiChevronDown } from 'react-ico
 import { FaBed, FaShower, FaHeart } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { properties } from '../data';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 
 const Properties = () => {
   const navigate = useNavigate();
@@ -259,9 +259,9 @@ const Properties = () => {
           <p className="text-xl mb-8 max-w-3xl mx-auto">
             Our agents have access to exclusive listings not shown online. Let us know your requirements.
           </p>
-          <button className="px-8 py-4 bg-white text-primary rounded-lg font-bold hover:bg-gray-100 transition-colors">
+          <Link to='/contact' className="px-8 py-4 bg-white text-primary rounded-lg font-bold hover:bg-gray-100 transition-colors">
             Contact Our Team
-          </button>
+          </Link>
         </div>
       </div>
     </div>

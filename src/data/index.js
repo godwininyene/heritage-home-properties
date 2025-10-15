@@ -43,6 +43,7 @@ import property_3_of_7 from './../assets/images/property_3_of_7.jpeg'
 import property_4_of_7 from './../assets/images/property_4_of_7.jpeg'
 
 export const properties = [
+
   {
     id: 1,
     title: "3 Bedroom Home",
@@ -57,7 +58,7 @@ export const properties = [
       "Secure parking and 24/7 security"
     ],
     price: "$1.1 million",
-    location: "The Bronx, New York City",
+    location: "245 River Road, Nyack, NY, 10960",
     category: "Luxury Listing",
     coverImage: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
     images:[property_1_of_1, property_2_of_1, property_3_of_1, property_4_of_1],
@@ -67,6 +68,7 @@ export const properties = [
     //   "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
     // ]
   },
+
   {
     id: 2,
     title: "4 Bedroom Home",
@@ -80,7 +82,7 @@ export const properties = [
       "Secure parking and 24/7 security"
     ],
     price: "$2 million",
-    location: "The Bronx, New York City",
+    location: "201 N Broadway, Nyack, NY, 10960",
     category: "Luxury Listing",
     coverImage: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1980&q=80",
     images:[property_1_of_2, property_2_of_2, property_3_of_2],
@@ -90,6 +92,8 @@ export const properties = [
     //   "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
     // ]
   },
+
+
   {
     id: 3,
     title: "5 Bedroom Home",
@@ -103,7 +107,7 @@ export const properties = [
       "Secure parking and 24/7 security"
     ],
     price: "$3.4 million",
-    location: "The Bronx, New York City",
+    location: "1 Washington Avenue, Nyack, NY, 10960",
     category: "Luxury Listing",
     coverImage: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
     images:[property_1_of_3, property_2_of_3, property_3_of_3, property_4_of_3, property_5_of_3, property_6_of_3],
@@ -127,7 +131,7 @@ export const properties = [
       "Secure parking and 24/7 security"
     ],
     price: "$1.2 million",
-    location: "The Bronx, New York City",
+    location: "2 Tompkins Court, Nyack, NY, 10960",
     category: "Luxury Listing",
     coverImage: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
     images:[property_1_of_4, property_2_of_4, property_3_of_4, property_4_of_4, property_5_of_4],
@@ -151,7 +155,7 @@ export const properties = [
       "Secure parking and 24/7 security"
     ],
     price: "$1.3 million",
-    location: "The Bronx, New York City",
+    location: "74 River Road, Nyack, NY, 10960",
     category: "Luxury Listing",
     coverImage: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1980&q=80",
     images:[property_1_of_5, property_2_of_5, property_3_of_5, property_4_of_5],
@@ -174,7 +178,7 @@ export const properties = [
       "Secure parking and 24/7 security"
     ],
     price: "$3 million",
-    location: "The Bronx, New York City",
+    location: "3 Tompkins Court, Nyack, NY, 10960",
     category: "Luxury Listing",
     coverImage: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
     images:[property_1_of_6, property_2_of_6, property_3_of_6, property_4_of_6],
@@ -198,7 +202,7 @@ export const properties = [
       "Secure parking and 24/7 security"
     ],
     price: "$1.4 million",
-    location: "The Bronx, New York City",
+    location: "2 Washington Avenue, Nyack, NY, 10960",
     category: "Luxury Listing",
     coverImage: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
     images:[property_1_of_7, property_2_of_7, property_3_of_7, property_4_of_7],
